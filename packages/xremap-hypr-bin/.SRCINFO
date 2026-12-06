@@ -1,0 +1,13 @@
+pkgbase = xremap-hypr-bin
+	pkgdesc = Dynamic key remapper for X11 and Wayland
+	pkgver = 0.15.20
+	pkgrel = 1
+	url = https://github.com/xremap/xremap
+	arch = x86_64
+	license = MIT
+	provides = xremap
+	options = !debug
+	source_x86_64 = xremap-hypr-bin-0.15.20.zip::https://github.com/xremap/xremap/releases/download/v0.15.20/xremap-linux-x86_64-hypr.zip
+	sha256sums_x86_64 = fa4baaa9f5cc80d50e11c58232e51c2ab25b71e5e6ef02e4a453c6fdbc71f97c
+
+pkgname = xremap-hypr-bin

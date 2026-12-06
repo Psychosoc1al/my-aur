@@ -1,0 +1,58 @@
+name: Update & Build Packages
+
+on:
+  schedule:
+    # Run daily at 04:00 UTC
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+    inputs:
+      force_rebuild:
+        description: "Force rebuild all packages even if already published"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-packages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:base-devel
+    steps:
+      - name: Install build & version-check tools
+        run: |
+          pacman -Syu --noconfirm --needed \
+            devtools \
+            git \
+            github-cli \
+            nvchecker \
+            pacman-contrib \
+            sudo
+          useradd -m builder
+          echo "builder ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/builder
+          chmod 440 /etc/sudoers.d/builder
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure git safe directory
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          sudo -u builder -H git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Check upstream versions, build, and publish repo
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO_NAME: my-aur
+          RELEASE_TAG: repo
+          FORCE_REBUILD: ${{ inputs.force_rebuild || 'false' }}
+        run: bash .github/scripts/update.sh
