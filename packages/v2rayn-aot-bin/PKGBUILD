@@ -1,0 +1,36 @@
+pkgname=v2rayn-aot-bin
+pkgver=8.0.5
+pkgrel=1
+pkgdesc='A GUI client for Windows and Linux, support Xray core and others (Native AOT build)'
+arch=('x86_64')
+url='https://github.com/2dust/v2rayN'
+license=('GPL-3.0-only')
+depends=('fontconfig')
+provides=('v2rayn')
+conflicts=('v2rayn' 'v2rayn-bin')
+# .NET Native AOT binaries break if stripped.
+options=('!strip' '!debug')
+
+source_x86_64=("v2rayN-linux-64-aot-${pkgver}.zip::${url}/releases/download/${pkgver}/v2rayN-linux-64-aot.zip")
+sha256sums_x86_64=('8452402f1575d098fb227851a825af6276e00386ce72c376566baf03fb0673a0')
+
+source=('v2rayn-aot-bin.desktop')
+sha256sums=('0ae04fbb3e4064e9349b3de76d532510b50fd1e987c862f56d9790ab0bd07a2a')
+
+package() {
+  local _dest="$pkgdir/opt/$pkgname"
+
+  install -Dm644 "$srcdir/v2rayn-aot-bin.desktop" -t "$pkgdir/usr/share/applications"
+
+  install -dm755 "$_dest"
+  cp -a "$srcdir"/v2rayN-linux-*/. "$_dest/"
+
+  install -Dm644 "$_dest/v2rayN.png" "$pkgdir/usr/share/pixmaps/v2rayN.png"
+
+  # Upstream zip perms are inconsistent; normalize and set executables.
+  find "$_dest" -type d -exec chmod 0755 {} +
+  find "$_dest" -type f -exec chmod 0644 {} +
+  chmod 0755 "$_dest"/v2rayN "$_dest"/AmazTool \
+              "$_dest"/bin/xray/xray "$_dest"/bin/sing_box/sing-box \
+              "$_dest"/bin/mihomo/mihomo
+}

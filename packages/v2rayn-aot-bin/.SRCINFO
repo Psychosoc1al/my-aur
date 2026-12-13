@@ -1,0 +1,19 @@
+pkgbase = v2rayn-aot-bin
+	pkgdesc = A GUI client for Windows and Linux, support Xray core and others (Native AOT build)
+	pkgver = 8.0.5
+	pkgrel = 1
+	url = https://github.com/2dust/v2rayN
+	arch = x86_64
+	license = GPL-3.0-only
+	depends = fontconfig
+	provides = v2rayn
+	conflicts = v2rayn
+	conflicts = v2rayn-bin
+	options = !strip
+	options = !debug
+	source = v2rayn-aot-bin.desktop
+	sha256sums = 0ae04fbb3e4064e9349b3de76d532510b50fd1e987c862f56d9790ab0bd07a2a
+	source_x86_64 = v2rayN-linux-64-aot-8.0.5.zip::https://github.com/2dust/v2rayN/releases/download/8.0.5/v2rayN-linux-64-aot.zip
+	sha256sums_x86_64 = 8452402f1575d098fb227851a825af6276e00386ce72c376566baf03fb0673a0
+
+pkgname = v2rayn-aot-bin

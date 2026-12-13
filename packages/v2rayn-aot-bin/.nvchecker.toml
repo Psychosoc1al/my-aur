@@ -1,0 +1,5 @@
+[v2rayn-aot-bin]
+source = "github"
+github = "2dust/v2rayN"
+use_max_release = true
+include_prereleases = true
