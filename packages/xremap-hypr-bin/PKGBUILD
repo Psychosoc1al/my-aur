@@ -1,5 +1,5 @@
 pkgname=xremap-hypr-bin
-pkgver=0.15.20
+pkgver=0.15.21
 pkgrel=1
 pkgdesc='Dynamic key remapper for X11 and Wayland'
 url='https://github.com/xremap/xremap'
@@ -8,7 +8,7 @@ arch=('x86_64')
 license=('MIT')
 provides=('xremap')
 options=(!debug)
-sha256sums_x86_64=('fa4baaa9f5cc80d50e11c58232e51c2ab25b71e5e6ef02e4a453c6fdbc71f97c')
+sha256sums_x86_64=('dc6f220379322cb28d0a24d7447e7da548f826b93776d12c30f937c06c07cbe1')
 
 package() {
   cd "$srcdir/"
