@@ -1,0 +1,52 @@
+pkgname=rscode-bin
+_pkgname=rscode
+pkgver=1.151.0.1
+pkgrel=1
+pkgdesc='Visual Studio Code rebuilt as a native Rust app on GPUI (prebuilt binary)'
+arch=('x86_64')
+url='https://github.com/rokartur/rscode'
+license=('Apache-2.0')
+depends=(
+  'glibc'
+  'gcc-libs'
+  'glib2'
+  'gtk3'
+  'webkit2gtk-4.1'
+  'cairo'
+  # Binary links libssl.so.3/libcrypto.so.3 while core/openssl is 4.x.
+  'libssl.so=3-64'
+  'libcrypto.so=3-64'
+  'libxkbcommon'
+  'libxkbcommon-x11'
+  'libxcb'
+  'sqlite'
+)
+optdepends=('xdg-utils: open links in the default browser')
+provides=("$_pkgname")
+conflicts=("$_pkgname")
+options=('!strip' '!debug')
+source_x86_64=("$pkgname-$pkgver-linux-x64.tar.gz::${url}/releases/download/v${pkgver}/RSCode-${pkgver}-linux-x64.tar.gz")
+sha256sums_x86_64=('51816fb5f8cc8b15423c462642da5917b57267953b07cfcfbcfeb9b4adaf6af1')
+
+package() {
+  local _srcdir="$srcdir/RSCode-linux-x64"
+
+  install -d "$pkgdir/usr/lib/$_pkgname"
+  cp -a "$_srcdir/." "$pkgdir/usr/lib/$_pkgname/"
+
+  # Upstream ships VS Code's shell wrapper expecting resources/app/out/cli.js,
+  # which does not exist in RSCode. Drop it and symlink the real binary.
+  rm -rf "$pkgdir/usr/lib/$_pkgname/bin"
+  rm -f "$pkgdir/usr/lib/$_pkgname/com.rokartur.rscode.desktop" \
+        "$pkgdir/usr/lib/$_pkgname/$_pkgname.png"
+
+  install -d "$pkgdir/usr/bin"
+  ln -s "/usr/lib/$_pkgname/$_pkgname" "$pkgdir/usr/bin/$_pkgname"
+
+  install -Dm644 "$_srcdir/com.rokartur.rscode.desktop" \
+    "$pkgdir/usr/share/applications/com.rokartur.rscode.desktop"
+  install -Dm644 "$_srcdir/$_pkgname.png" \
+    "$pkgdir/usr/share/icons/hicolor/512x512/apps/$_pkgname.png"
+  install -Dm644 "$_srcdir/resources/app/NOTICE.txt" \
+    "$pkgdir/usr/share/licenses/$pkgname/NOTICE.txt"
+}

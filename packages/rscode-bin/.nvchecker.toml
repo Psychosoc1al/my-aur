@@ -1,0 +1,5 @@
+[rscode-bin]
+source = "github"
+github = "rokartur/rscode"
+use_latest_release = true
+prefix = "v"
