@@ -1,5 +1,5 @@
 pkgname=v2rayn-aot-bin
-pkgver=8.0.5
+pkgver=8.0.6
 pkgrel=1
 pkgdesc='A GUI client for Windows and Linux, support Xray core and others (Native AOT build)'
 arch=('x86_64')
@@ -12,10 +12,10 @@ conflicts=('v2rayn' 'v2rayn-bin')
 options=('!strip' '!debug')
 
 source_x86_64=("v2rayN-linux-64-aot-${pkgver}.zip::${url}/releases/download/${pkgver}/v2rayN-linux-64-aot.zip")
-sha256sums_x86_64=('8452402f1575d098fb227851a825af6276e00386ce72c376566baf03fb0673a0')
+sha256sums=('0ae04fbb3e4064e9349b3de76d532510b50fd1e987c862f56d9790ab0bd07a2a')
+sha256sums_x86_64=('d977b03849fbebfcb819ee246d7147453c9400cd3d2d128b84f0facb3a03c24f')
 
 source=('v2rayn-aot-bin.desktop')
-sha256sums=('0ae04fbb3e4064e9349b3de76d532510b50fd1e987c862f56d9790ab0bd07a2a')
 
 package() {
   local _dest="$pkgdir/opt/$pkgname"
