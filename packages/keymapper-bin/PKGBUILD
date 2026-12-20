@@ -1,0 +1,29 @@
+pkgname=keymapper-bin
+pkgver=5.8.2
+pkgrel=1
+pkgdesc='A cross-platform context-aware keyremapper'
+arch=('x86_64')
+url='https://github.com/houmain/keymapper'
+license=('GPL-3.0-or-later')
+depends=(
+  'dbus'
+  'gcc-libs'
+  'gtk3'
+  'libayatana-appindicator'
+  'libx11'
+  'libxkbcommon'
+  'libxkbcommon-x11'
+  'wayland'
+)
+provides=('keymapper')
+conflicts=('keymapper')
+options=('!debug')
+source_x86_64=("$pkgname-$pkgver.tar.gz::https://github.com/houmain/keymapper/releases/download/$pkgver/keymapper-$pkgver-Linux-x86_64.tar.gz")
+sha256sums_x86_64=('d8872e152d1ab2d9a1b5fa5e7b7f77c29e1dc7e376e35ed1cc977939550b0aec')
+
+package() {
+  cd "$srcdir/keymapper-$pkgver-Linux-x86_64"
+  cp -dr --no-preserve=ownership etc usr "$pkgdir/"
+  sed -i 's|^ExecStart=keymapperd|ExecStart=/usr/bin/keymapperd|' \
+    "$pkgdir/usr/lib/systemd/system/keymapperd.service"
+}

@@ -1,0 +1,22 @@
+pkgbase = keymapper-bin
+	pkgdesc = A cross-platform context-aware keyremapper
+	pkgver = 5.8.2
+	pkgrel = 1
+	url = https://github.com/houmain/keymapper
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = dbus
+	depends = gcc-libs
+	depends = gtk3
+	depends = libayatana-appindicator
+	depends = libx11
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = wayland
+	provides = keymapper
+	conflicts = keymapper
+	options = !debug
+	source_x86_64 = keymapper-bin-5.8.2.tar.gz::https://github.com/houmain/keymapper/releases/download/5.8.2/keymapper-5.8.2-Linux-x86_64.tar.gz
+	sha256sums_x86_64 = d8872e152d1ab2d9a1b5fa5e7b7f77c29e1dc7e376e35ed1cc977939550b0aec
+
+pkgname = keymapper-bin

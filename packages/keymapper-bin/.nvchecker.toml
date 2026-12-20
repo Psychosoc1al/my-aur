@@ -1,0 +1,4 @@
+[keymapper-bin]
+source = "github"
+github = "houmain/keymapper"
+use_latest_release = true

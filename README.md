@@ -5,6 +5,7 @@ Personal Arch Linux `PKGBUILD` mirror and binary `pacman` repository maintained 
 ## Packages
 
 - **`keet-bin`** — Peer-to-Peer encrypted text & video chat (tracked from `https://static.keet.io/downloads/`)
+- **`keymapper-bin`** — Cross-platform context-aware key remapper (tracked from `houmain/keymapper` GitHub releases)
 - **`rscode-bin`** — Visual Studio Code rebuilt as a native Rust app on GPUI (tracked from `rokartur/rscode` GitHub releases)
 - **`v2rayn-aot-bin`** — GUI client for Xray/sing-box/mihomo, Native AOT build (tracked from `2dust/v2rayN` GitHub releases including pre-releases)
 - **`xremap-hypr-bin`** — Dynamic key remapper for Hyprland (tracked from `xremap/xremap` GitHub releases)
