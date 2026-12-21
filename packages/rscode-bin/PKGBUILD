@@ -1,6 +1,6 @@
 pkgname=rscode-bin
 _pkgname=rscode
-pkgver=1.151.0.4
+pkgver=1.151.0.5
 pkgrel=1
 pkgdesc='Visual Studio Code rebuilt as a native Rust app on GPUI (prebuilt binary)'
 arch=('x86_64')
@@ -26,7 +26,7 @@ provides=("$_pkgname")
 conflicts=("$_pkgname")
 options=('!strip' '!debug')
 source_x86_64=("$pkgname-$pkgver-linux-x64.tar.gz::${url}/releases/download/v${pkgver}/RSCode-${pkgver}-linux-x64.tar.gz")
-sha256sums_x86_64=('05c21ba73232dcd56264878a7eda32e0020eb8fa246ff6955e3a83e2b95165b2')
+sha256sums_x86_64=('f8e2db834aff73436fda7116a53b5c308b80310004fe53dca269244ce1873a43')
 
 package() {
   local _srcdir="$srcdir/RSCode-linux-x64"
