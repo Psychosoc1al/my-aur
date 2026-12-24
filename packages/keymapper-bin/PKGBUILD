@@ -1,5 +1,5 @@
 pkgname=keymapper-bin
-pkgver=5.8.2
+pkgver=5.8.3
 pkgrel=1
 pkgdesc='A cross-platform context-aware keyremapper'
 arch=('x86_64')
@@ -19,7 +19,7 @@ provides=('keymapper')
 conflicts=('keymapper')
 options=('!debug')
 source_x86_64=("$pkgname-$pkgver.tar.gz::https://github.com/houmain/keymapper/releases/download/$pkgver/keymapper-$pkgver-Linux-x86_64.tar.gz")
-sha256sums_x86_64=('d8872e152d1ab2d9a1b5fa5e7b7f77c29e1dc7e376e35ed1cc977939550b0aec')
+sha256sums_x86_64=('2ad3ef2ae010e8448e6c7ed5414d533fd50c889f0e6a3ce54354ff92e7e0fc0a')
 
 package() {
   cd "$srcdir/keymapper-$pkgver-Linux-x86_64"
