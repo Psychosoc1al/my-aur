@@ -1,6 +1,6 @@
 pkgbase = rscode-bin
 	pkgdesc = Visual Studio Code rebuilt as a native Rust app on GPUI (prebuilt binary)
-	pkgver = 1.151.0.5
+	pkgver = 1.151.0.6
 	pkgrel = 1
 	url = https://github.com/rokartur/rscode
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = rscode-bin
 	conflicts = rscode
 	options = !strip
 	options = !debug
-	source_x86_64 = rscode-bin-1.151.0.5-linux-x64.tar.gz::https://github.com/rokartur/rscode/releases/download/v1.151.0.5/RSCode-1.151.0.5-linux-x64.tar.gz
-	sha256sums_x86_64 = f8e2db834aff73436fda7116a53b5c308b80310004fe53dca269244ce1873a43
+	source_x86_64 = rscode-bin-1.151.0.6-linux-x64.tar.gz::https://github.com/rokartur/rscode/releases/download/v1.151.0.6/RSCode-1.151.0.6-linux-x64.tar.gz
+	sha256sums_x86_64 = e1436de5e958bd32ff80496aff826d7d4e5cdbf42897a25ee2b7ca8841252b5a
 
 pkgname = rscode-bin
